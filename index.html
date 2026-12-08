@@ -2,599 +2,187 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Valutazione Preoperatoria · App Cliniche</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0b524f">
+<title>Valutazione Preoperatoria · App Cliniche</title>
 <style>
 :root{
-  --bg:#f6f5f1; --panel:#ffffff; --ink:#1c2321; --ink-soft:#4d5652; --line:#dedad0;
-  --cardio:#a5314a; --cardio-bg:#f6e3e8;
-  --resp:#2a4d8f; --resp-bg:#e4eaf6;
-  --funz:#1f6b6b; --funz-bg:#e2f0f0;
-  --fragil:#5b3a8f; --fragil-bg:#ece4f6;
-  --osas:#c2701e; --osas-bg:#f8ecdc;
-  --ponv:#1e8fc2; --ponv-bg:#e2f0f8;
-  --femore:#7a2e2e; --femore-bg:#f3e6e4;
-  --ok:#2f6d3b; --ok-bg:#e7f0e6;
-  --caution:#a3641c; --caution-bg:#f6ecdd;
-  --avoid:#a5322c; --avoid-bg:#f7e7e5;
-  --radius:10px;
-  --serif: "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --mono: "SF Mono", "Menlo", monospace;
+--bg:#f4f6f8;
+--card:#ffffff;
+--ink:#1a2733;
+--ink-soft:#5b6b78;
+--line:#e2e8ee;
+--accent:#0f6e6c;
+--accent-dark:#0b524f;
 }
 *{box-sizing:border-box;}
-html,body{margin:0;padding:0;}
-body{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;line-height:1.5;padding-bottom:60px;}
-a{color:inherit;}
-header.top{background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50;}
-.top-inner{max-width:980px;margin:0 auto;padding:18px 20px 0 20px;}
-.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.02em;color:var(--ink-soft);margin:0 0 4px 0;}
-h1.title{font-family:var(--serif);font-weight:600;font-size:clamp(20px,4.5vw,28px);margin:0 0 4px 0;letter-spacing:-.01em;}
-p.subtitle{margin:0 0 14px 0;color:var(--ink-soft);font-size:14px;max-width:640px;}
-nav.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;}
-nav.tabs::-webkit-scrollbar{display:none;}
-nav.tabs button{flex:0 0 auto;background:none;border:none;border-bottom:3px solid transparent;padding:10px 12px 12px 12px;font-family:var(--sans);font-size:13.5px;font-weight:600;color:var(--ink-soft);cursor:pointer;white-space:nowrap;}
-nav.tabs button.active{color:var(--ink);border-bottom-color:var(--ink);}
-nav.tabs button:hover{color:var(--ink);}
-main{max-width:980px;margin:0 auto;padding:24px 20px 0 20px;}
-section.view{display:none;}
-section.view.active{display:block;}
-.section-head{margin-bottom:18px;}
-.section-head h2{font-family:var(--serif);font-size:22px;font-weight:600;margin:0 0 6px 0;}
-.section-head p{margin:0;color:var(--ink-soft);font-size:14.5px;max-width:680px;}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin-bottom:14px;}
-.note{font-size:13.5px;color:var(--ink-soft);margin-top:8px;line-height:1.55;}
-.note strong{color:var(--ink);}
-.tbl-wrap{overflow-x:auto;margin-bottom:16px;border:1px solid var(--line);border-radius:var(--radius);}
-table{border-collapse:collapse;width:100%;min-width:520px;font-size:13.5px;}
-th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;}
-th{background:var(--bg);font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.03em;color:var(--ink-soft);font-weight:600;}
-tr:last-child td{border-bottom:none;}
-td.hi{font-weight:600;}
-.callout{border-radius:var(--radius);padding:14px 16px;margin-bottom:16px;font-size:14px;line-height:1.55;}
-.callout.avoid{background:var(--avoid-bg);border:1px solid #e2b6b2;}
-.callout.avoid .lbl{color:var(--avoid);}
-.callout.ok{background:var(--ok-bg);border:1px solid #bcd8bb;}
-.callout.ok .lbl{color:var(--ok);}
-.callout.caution{background:var(--caution-bg);border:1px solid #e6cc9e;}
-.callout.caution .lbl{color:var(--caution);}
-.callout .lbl{display:block;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:5px;font-weight:700;}
-.tool{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:20px;}
-.tool h3{font-family:var(--serif);font-size:17px;margin:0 0 4px 0;}
-.tool .src{font-family:var(--mono);font-size:11px;color:var(--ink-soft);margin-bottom:14px;}
-.field{margin-bottom:10px;}
-.chk{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer;}
-.chk:last-child{border-bottom:none;}
-.chk input{margin-top:3px;flex:0 0 auto;width:18px;height:18px;}
-.chk label{font-size:14px;cursor:pointer;flex:1;}
-.chk .pts{font-family:var(--mono);font-size:12px;color:var(--ink-soft);flex:0 0 auto;}
-.field label.flabel{display:block;font-size:12px;font-family:var(--mono);color:var(--ink-soft);margin-bottom:5px;text-transform:uppercase;letter-spacing:.03em;}
-select,input[type=number]{width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-size:14.5px;color:var(--ink);font-family:var(--sans);}
-select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%234d5652' stroke-width='2'><path d='M6 9l6 6 6-6'/></svg>");background-repeat:no-repeat;background-position:right 12px center;}
-.result{margin-top:14px;}
-.result .big{font-family:var(--serif);font-size:28px;font-weight:600;}
-.result .risk-label{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding:3px 10px;border-radius:20px;display:inline-block;margin-top:4px;}
-.risk-low{background:var(--ok-bg);color:var(--ok);}
-.risk-mid{background:var(--caution-bg);color:var(--caution);}
-.risk-high{background:var(--avoid-bg);color:var(--avoid);}
-.ext-link{
-  display:inline-flex;align-items:center;gap:6px;
-  background:var(--bg);border:1px solid var(--line);border-radius:8px;
-  padding:10px 14px;font-size:13.5px;text-decoration:none;color:var(--ink);margin-top:6px;
+body{
+margin:0;
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+background:var(--bg);
+color:var(--ink);
+line-height:1.5;
 }
-footer{max-width:980px;margin:30px auto 0 auto;padding:16px 20px 0 20px;border-top:1px solid var(--line);color:var(--ink-soft);font-size:12px;}
-.eyebrow a.back{color:var(--ink-soft);text-decoration:none}.eyebrow a.back:hover{text-decoration:underline}
-.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:22px}
-.tcard{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;display:flex;flex-direction:column;gap:8px}
-.tcard .tag{font-family:var(--mono);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--funz)}
-.tcard h3{font-family:var(--serif);font-size:17px;margin:0}
-.tcard p{margin:0;font-size:13.5px;color:var(--ink-soft);flex-grow:1}
-.tcard a.open{align-self:flex-start;background:var(--funz);color:#fff;text-decoration:none;font-size:13.5px;font-weight:600;padding:8px 14px;border-radius:8px}
-a.golink{color:var(--funz);font-weight:600;cursor:pointer;text-decoration:underline}
+header{
+background:linear-gradient(135deg,#0b524f,#0f6e6c 55%,#137d78);
+color:#fff;
+padding:40px 24px 36px;
+text-align:center;
+}
+header .back{
+display:inline-block;
+color:#d6ece9;
+font-size:13px;
+text-decoration:none;
+margin-bottom:14px;
+}
+header .back:hover{color:#fff;text-decoration:underline;}
+header h1{
+margin:0 0 8px;
+font-size:28px;
+font-weight:700;
+letter-spacing:-0.01em;
+}
+header p{
+color:#d6ece9;
+font-size:15px;
+max-width:600px;
+margin:0 auto;
+}
+main{
+max-width:1000px;
+margin:0 auto;
+padding:32px 24px 56px;
+}
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:20px;
+}
+.card{
+background:var(--card);
+border:1px solid var(--line);
+border-radius:14px;
+padding:22px 22px 20px;
+display:flex;
+flex-direction:column;
+gap:12px;
+transition:box-shadow .15s ease,transform .15s ease;
+}
+.card:hover{
+box-shadow:0 6px 20px rgba(15,110,108,0.12);
+transform:translateY(-2px);
+}
+.card .tag{
+font-size:11px;
+font-weight:700;
+letter-spacing:.05em;
+text-transform:uppercase;
+color:var(--accent);
+}
+.card h2{
+margin:0;
+font-size:18px;
+font-weight:650;
+color:var(--ink);
+}
+.card p{
+margin:0;
+font-size:14px;
+color:var(--ink-soft);
+flex-grow:1;
+}
+.card a.open{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+gap:6px;
+background:var(--accent);
+color:#fff;
+text-decoration:none;
+font-size:14px;
+font-weight:600;
+padding:10px 16px;
+border-radius:8px;
+margin-top:4px;
+transition:background .15s ease;
+}
+.card a.open:hover{
+background:var(--accent-dark);
+}
+.card .link-line{
+font-size:12px;
+color:#8b98a3;
+word-break:break-all;
+}
+.note{
+margin-top:36px;
+background:#fff8e6;
+border:1px solid #f0dfae;
+border-radius:10px;
+padding:16px 18px;
+font-size:13px;
+color:#6b5820;
+}
+footer{
+text-align:center;
+font-size:12px;
+color:#9aa6b0;
+padding:0 24px 32px;
+}
 </style>
 </head>
 <body>
 
-<header class="top">
-  <div class="top-inner">
-    <p class="eyebrow"><a class="back" href="https://vpennestri-lab.github.io/">&larr; Tutte le app cliniche</a> &middot; Anestesia &amp; Terapia Intensiva</p>
-    <h1 class="title">Valutazione Preoperatoria</h1>
-    <p class="subtitle">Calcolatori di rischio perioperatorio e gli strumenti per preparare il paziente alla chirurgia: farmaci nell'anziano, prehabilitation, via aerea difficile.</p>
-    <nav class="tabs" id="tabs">
-      <button data-view="home" class="active">Panoramica</button>
-      <button data-view="tools">Farmaci, prehab, via aerea</button>
-      <button data-view="rcri">Cardiaco (RCRI)</button>
-      <button data-view="ariscat">Respiratorio (ARISCAT)</button>
-      <button data-view="dasi">Capacit&agrave; funzionale (DASI)</button>
-      <button data-view="mfi">Fragilit&agrave; (mFI-5)</button>
-      <button data-view="stopbang">OSAS (STOP-BANG)</button>
-      <button data-view="apfel">PONV (Apfel)</button>
-      <button data-view="femore">Frattura di femore</button>
-      <button data-view="refs">Bibliografia</button>
-    </nav>
-  </div>
+<header>
+<a class="back" href="https://vpennestri-lab.github.io/">← Tutte le app cliniche</a>
+<h1>Valutazione Preoperatoria</h1>
+<p>Gli strumenti per preparare il paziente alla chirurgia: calcolatori di rischio perioperatorio, gestione dei farmaci nell'anziano, valutazione di fragilità e prehabilitation, previsione della via aerea difficile.</p>
 </header>
 
 <main>
+<div class="grid">
 
-<!-- ============ HOME ============ -->
-<section class="view active" id="view-home">
-  <div class="section-head">
-    <h2>Un calcolatore per ogni dominio di rischio</h2>
-    <p>Non esiste un singolo strumento che catturi tutto il rischio perioperatorio: ogni calcolatore valuta una dimensione specifica (cardiaca, respiratoria, funzionale, di fragilit&agrave;...). L'uso combinato, guidato dal quadro clinico del paziente, &egrave; l'approccio raccomandato dalle linee guida pi&ugrave; recenti (AHA/ACC 2024; Canadian Anesthesiologists' Society/Canadian Cardiovascular Society).</p>
-  </div>
-
-  <div class="callout avoid">
-    <span class="lbl">Uso clinico</span>
-    Questi strumenti supportano la decisione clinica e la comunicazione con il paziente, non la sostituiscono. Nessun calcolatore, da solo, deve determinare l'idoneit&agrave; o meno a un intervento.
-  </div>
-
-  <div class="section-head"><h2>Altri strumenti di valutazione</h2><p>Farmaci nell'anziano, prehabilitation e via aerea difficile: tocca per aprire l'app dedicata, oppure vai alla scheda <a class="golink" data-go="tools">Farmaci, prehab, via aerea</a>.</p></div>
-  <div class="tgrid">
-  <div class="tcard"><span class="tag">Farmaci</span><h3>Farmaci perioperatori nell'anziano</h3><p>Inserisci paziente e intervento, seleziona i farmaci assunti: ottieni cosa sospendere, cosa continuare e cosa valutare, con i red flag geriatrici.</p><a class="open" href="https://vpennestri-lab.github.io/farmaci-periop-anziano/" target="_blank" rel="noopener">Apri app &rarr;</a></div>
-  <div class="tcard"><span class="tag">Fragilit&agrave; e scale</span><h3>Prehabilitation</h3><p>Paziente fragile o anziano candidato a chirurgia maggiore: nove scale (NSQIP, DASI, SARC-F, AUDIT-C, HADS, Frailty Index, RCRI, STOP-Bang, Clinical Frailty Scale) in un unico percorso, con riepilogo finale.</p><a class="open" href="https://vpennestri-lab.github.io/prehabilitation/" target="_blank" rel="noopener">Apri app &rarr;</a></div>
-  <div class="tcard"><span class="tag">Via aerea</span><h3>Predizione di Intubazione Difficile</h3><p>Mallampati, upper lip bite test, El-Ganzouri, Wilson, LEMON e MACOCHA, con calcolatori, probabilit&agrave; post-test e report stampabile in PDF.</p><a class="open" href="https://vpennestri-lab.github.io/intubazione-difficile/" target="_blank" rel="noopener">Apri app &rarr;</a></div>
+<div class="card">
+<span class="tag">Rischio perioperatorio</span>
+<h2>Calcolatori di Rischio Perioperatorio</h2>
+<p>RCRI, ARISCAT, DASI, mFI-5, STOP-BANG, Apfel e Nottingham Hip Fracture Score in un'unica app, con riepilogo dei punteggi ottenuti stampabile o salvabile in PDF.</p>
+<a class="open" href="https://vpennestri-lab.github.io/calcolatori-rischio-perioperatorio/" target="_blank" rel="noopener">Apri app →</a>
+<div class="link-line">vpennestri-lab.github.io/calcolatori-rischio-perioperatorio</div>
 </div>
 
-  <div class="section-head"><h2>Calcolatori di rischio: sintesi rapida</h2></div>
-  <div class="tbl-wrap">
-    <table>
-      <thead><tr><th>Strumento</th><th>Cosa valuta</th><th>Perch&eacute; &egrave; tra i pi&ugrave; raccomandati</th></tr></thead>
-      <tbody>
-        <tr><td class="hi">RCRI</td><td>Rischio cardiaco maggiore perioperatorio</td><td>Semplice, il pi&ugrave; diffuso, racc. classe IIa (AHA/ACC 2024)</td></tr>
-        <tr><td class="hi">Gupta MICA / ACS&nbsp;NSQIP</td><td>Rischio cardiaco (MICA) e rischio chirurgico multi-outcome (NSQIP)</td><td>Migliore capacit&agrave; predittiva in assoluto (NSQIP); richiedono il calcolatore online dedicato</td></tr>
-        <tr><td class="hi">ARISCAT</td><td>Complicanze polmonari post-operatorie</td><td>Il pi&ugrave; validato in questo ambito</td></tr>
-        <tr><td class="hi">DASI</td><td>Capacit&agrave; funzionale oggettiva (METs stimati)</td><td>Raccomandato al posto della sola stima soggettiva del paziente</td></tr>
-        <tr><td class="hi">mFI-5</td><td>Fragilit&agrave; / riserva fisiologica</td><td>Rapido, 5 item, buona correlazione con esiti avversi</td></tr>
-        <tr><td class="hi">STOP-BANG</td><td>Probabilit&agrave; di apnea ostruttiva del sonno</td><td>Screening standard preoperatorio per rischio di via aerea difficile/complicanze respiratorie</td></tr>
-        <tr><td class="hi">Apfel score</td><td>Rischio di nausea e vomito post-operatorio (PONV)</td><td>Il pi&ugrave; semplice e diffuso per guidare la profilassi antiemetica</td></tr>
-        <tr><td class="hi">NHFS</td><td>Mortalit&agrave; a 30 giorni dopo frattura di femore</td><td>Il pi&ugrave; validato esternamente in questo specifico contesto, superiore alla sola ASA</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<!-- ============ ALTRI STRUMENTI ============ -->
-<section class="view" id="view-tools">
-  <div class="section-head">
-    <h2>Farmaci, prehabilitation e via aerea</h2>
-    <p>Strumenti di valutazione preoperatoria che hanno un'app dedicata: ognuno si apre in una nuova scheda.</p>
-  </div>
-<div class="tgrid">
-  <div class="tcard"><span class="tag">Farmaci</span><h3>Farmaci perioperatori nell'anziano</h3><p>Inserisci paziente e intervento, seleziona i farmaci assunti: ottieni cosa sospendere, cosa continuare e cosa valutare, con i red flag geriatrici.</p><a class="open" href="https://vpennestri-lab.github.io/farmaci-periop-anziano/" target="_blank" rel="noopener">Apri app &rarr;</a></div>
-  <div class="tcard"><span class="tag">Fragilit&agrave; e scale</span><h3>Prehabilitation</h3><p>Paziente fragile o anziano candidato a chirurgia maggiore: nove scale (NSQIP, DASI, SARC-F, AUDIT-C, HADS, Frailty Index, RCRI, STOP-Bang, Clinical Frailty Scale) in un unico percorso, con riepilogo finale.</p><a class="open" href="https://vpennestri-lab.github.io/prehabilitation/" target="_blank" rel="noopener">Apri app &rarr;</a></div>
-  <div class="tcard"><span class="tag">Via aerea</span><h3>Predizione di Intubazione Difficile</h3><p>Mallampati, upper lip bite test, El-Ganzouri, Wilson, LEMON e MACOCHA, con calcolatori, probabilit&agrave; post-test e report stampabile in PDF.</p><a class="open" href="https://vpennestri-lab.github.io/intubazione-difficile/" target="_blank" rel="noopener">Apri app &rarr;</a></div>
+<div class="card">
+<span class="tag">Farmaci</span>
+<h2>Farmaci perioperatori nell'anziano</h2>
+<p>Inserisci paziente e intervento, seleziona i farmaci assunti: ottieni cosa sospendere, cosa continuare e cosa valutare, con i red flag geriatrici.</p>
+<a class="open" href="https://vpennestri-lab.github.io/farmaci-periop-anziano/" target="_blank" rel="noopener">Apri app →</a>
+<div class="link-line">vpennestri-lab.github.io/farmaci-periop-anziano</div>
 </div>
-</section>
 
-<!-- ============ RCRI ============ -->
-<section class="view" id="view-rcri">
-  <div class="section-head">
-    <h2>Revised Cardiac Risk Index (RCRI / Lee Index)</h2>
-    <p>Il calcolatore di rischio cardiaco perioperatorio pi&ugrave; utilizzato al mondo per la sua semplicit&agrave;. Sei fattori, un punto ciascuno.</p>
-  </div>
-  <div class="tool">
-    <h3>Calcola il punteggio</h3>
-    <div class="src">Lee TH, et al. Circulation 1999 &mdash; racc. AHA/ACC 2024 classe IIa</div>
-    <div id="rcri-items"></div>
-    <div class="result" id="rcri-result"></div>
-  </div>
-  <div class="card">
-    <p class="note" style="margin-top:0;"><strong>I 6 fattori</strong>: chirurgia ad alto rischio (intraperitoneale, intratoracica, vascolare sovrainguinale); cardiopatia ischemica nota; scompenso cardiaco congestizio; malattia cerebrovascolare (ictus/TIA); diabete in terapia insulinica; insufficienza renale (creatinina &gt;2 mg/dl). Il rischio di eventi cardiaci maggiori (IMA, arresto cardiaco, morte cardiaca) aumenta in modo marcato con il numero di fattori presenti, in particolare da 2 a &ge;3 fattori.</p>
-  </div>
-  <div class="callout caution">
-    <span class="lbl">Limite noto</span>
-    Il RCRI ha una discriminazione moderata rispetto a strumenti pi&ugrave; complessi come l'ACS NSQIP; le linee guida 2024 suggeriscono di integrarlo con biomarcatori (NT-proBNP/troponina) nei pazienti a rischio elevato o con fattori RCRI presenti.
-  </div>
-</section>
+<div class="card">
+<span class="tag">Fragilità e scale</span>
+<h2>Prehabilitation</h2>
+<p>Valutazione pre-operatoria del paziente fragile o anziano candidato a chirurgia maggiore: nove scale (NSQIP, DASI, SARC-F, AUDIT-C, HADS, Frailty Index, RCRI, STOP-Bang, Clinical Frailty Scale) in un unico percorso, con riepilogo finale.</p>
+<a class="open" href="https://vpennestri-lab.github.io/prehabilitation/" target="_blank" rel="noopener">Apri app →</a>
+<div class="link-line">vpennestri-lab.github.io/prehabilitation</div>
+</div>
 
-<!-- ============ ARISCAT ============ -->
-<section class="view" id="view-ariscat">
-  <div class="section-head">
-    <h2>ARISCAT Score</h2>
-    <p>Il punteggio pi&ugrave; validato per stimare il rischio di complicanze polmonari post-operatorie (insufficienza respiratoria, infezione, atelettasia, versamento, pneumotorace, broncospasmo, polmonite ab ingestis).</p>
-  </div>
-  <div class="tool">
-    <h3>Calcola il punteggio</h3>
-    <div class="src">Canet J, et al. Anesthesiology 2010</div>
-    <div class="field">
-      <label class="flabel">Et&agrave;</label>
-      <select id="ar-age">
-        <option value="0">&le;50 anni</option>
-        <option value="3">51&ndash;80 anni</option>
-        <option value="16">&gt;80 anni</option>
-      </select>
-    </div>
-    <div class="field">
-      <label class="flabel">SpO&#8322; preoperatoria (aria ambiente)</label>
-      <select id="ar-spo2">
-        <option value="0">&ge;96%</option>
-        <option value="8">91&ndash;95%</option>
-        <option value="24">&le;90%</option>
-      </select>
-    </div>
-    <div class="field">
-      <label class="flabel">Sede dell'incisione chirurgica</label>
-      <select id="ar-incision">
-        <option value="0">Periferica</option>
-        <option value="15">Addominale superiore</option>
-        <option value="24">Intratoracica</option>
-      </select>
-    </div>
-    <div class="field">
-      <label class="flabel">Durata prevista dell'intervento</label>
-      <select id="ar-duration">
-        <option value="0">&le;2 ore</option>
-        <option value="16">2&ndash;3 ore</option>
-        <option value="23">&gt;3 ore</option>
-      </select>
-    </div>
-    <div class="chk"><input type="checkbox" id="ar-infection"><label for="ar-infection">Infezione respiratoria nell'ultimo mese</label><span class="pts">+17</span></div>
-    <div class="chk"><input type="checkbox" id="ar-anemia"><label for="ar-anemia">Anemia preoperatoria (Hb &le;10 g/dl)</label><span class="pts">+11</span></div>
-    <div class="chk"><input type="checkbox" id="ar-emergency"><label for="ar-emergency">Intervento in urgenza</label><span class="pts">+8</span></div>
-    <div class="result" id="ariscat-result"></div>
-  </div>
-</section>
+<div class="card">
+<span class="tag">Via aerea</span>
+<h2>Predizione di Intubazione Difficile</h2>
+<p>Test clinici e scores per prevedere la via aerea difficile nell'adulto: Mallampati, upper lip bite test, El-Ganzouri, Wilson, LEMON e MACOCHA, con calcolatori, probabilità post-test e report stampabile in PDF.</p>
+<a class="open" href="https://vpennestri-lab.github.io/intubazione-difficile/" target="_blank" rel="noopener">Apri app →</a>
+<div class="link-line">vpennestri-lab.github.io/intubazione-difficile</div>
+</div>
 
-<!-- ============ DASI ============ -->
-<section class="view" id="view-dasi">
-  <div class="section-head">
-    <h2>Duke Activity Status Index (DASI)</h2>
-    <p>Stima oggettiva della capacit&agrave; funzionale (METs), da preferire alla semplice domanda soggettiva "riesce a salire due piani di scale?" raccomandata nelle vecchie valutazioni. Seleziona tutte le attivit&agrave; che il paziente riesce a svolgere.</p>
-  </div>
-  <div class="tool">
-    <h3>Calcola METs stimati</h3>
-    <div class="src">Hlatky MA, et al. Am J Cardiol 1989</div>
-    <div id="dasi-items"></div>
-    <div class="result" id="dasi-result"></div>
-  </div>
-  <div class="callout caution">
-    <span class="lbl">Soglia clinica</span>
-    Una capacit&agrave; funzionale &ge;4 METs (equivalente a salire 2 rampe di scale senza fermarsi) &egrave; generalmente considerata adeguata a tollerare la maggior parte della chirurgia non cardiaca senza necessit&agrave; di ulteriori accertamenti cardiologici, secondo l'algoritmo AHA/ACC.
-  </div>
-</section>
+</div>
 
-<!-- ============ MFI ============ -->
-<section class="view" id="view-mfi">
-  <div class="section-head">
-    <h2>Modified 5-Item Frailty Index (mFI-5)</h2>
-    <p>Versione semplificata dell'indice di fragilit&agrave; costruita su 5 comorbilit&agrave; incluse nel database ACS-NSQIP. Un punto per ciascuna condizione presente.</p>
-  </div>
-  <div class="tool">
-    <h3>Calcola il punteggio</h3>
-    <div class="src">Adattato da Subramaniam S, et al. J Am Coll Surg 2018</div>
-    <div id="mfi-items"></div>
-    <div class="result" id="mfi-result"></div>
-  </div>
-  <div class="card">
-    <p class="note" style="margin-top:0;">Punteggi &ge;2/5 sono associati in modo consistente a un aumento di morbilit&agrave; e mortalit&agrave; post-operatoria nella letteratura NSQIP. Utile come screening rapido complementare alla valutazione clinica di fragilit&agrave; (es. Clinical Frailty Scale), specie nel paziente anziano.</p>
-  </div>
-</section>
-
-<!-- ============ STOPBANG ============ -->
-<section class="view" id="view-stopbang">
-  <div class="section-head">
-    <h2>STOP-BANG</h2>
-    <p>Screening preoperatorio per la probabilit&agrave; di sindrome delle apnee ostruttive del sonno (OSAS), rilevante per la pianificazione anestesiologica (rischio di via aerea difficile, sensibilit&agrave; a sedativi/oppioidi, monitoraggio post-operatorio).</p>
-  </div>
-  <div class="tool">
-    <h3>Calcola il punteggio</h3>
-    <div class="src">Chung F, et al. Anesthesiology 2008</div>
-    <div id="stopbang-items"></div>
-    <div class="result" id="stopbang-result"></div>
-  </div>
-</section>
-
-<!-- ============ APFEL ============ -->
-<section class="view" id="view-apfel">
-  <div class="section-head">
-    <h2>Apfel Score</h2>
-    <p>Il pi&ugrave; semplice e diffuso strumento per stimare il rischio di nausea e vomito post-operatorio (PONV) e guidare la profilassi antiemetica.</p>
-  </div>
-  <div class="tool">
-    <h3>Calcola il rischio</h3>
-    <div class="src">Apfel CC, et al. Anesthesiology 1999</div>
-    <div id="apfel-items"></div>
-    <div class="result" id="apfel-result"></div>
-  </div>
-</section>
-
-<!-- ============ FEMORE ============ -->
-<section class="view" id="view-femore">
-  <div class="section-head">
-    <h2>Frattura di femore: Nottingham Hip Fracture Score (NHFS)</h2>
-    <p>Popolazione anziana e fragile, dove la sola classificazione ASA ha una capacit&agrave; discriminante limitata (la maggior parte dei pazienti &egrave; ASA&nbsp;3). Il NHFS &egrave; lo strumento pi&ugrave; validato esternamente per la previsione della mortalit&agrave; a 30 giorni in questo specifico contesto: oltre 10 studi di validazione indipendenti (Regno Unito, Svezia, Paesi Bassi, Brasile, Singapore, Grecia) confermano una capacit&agrave; discriminante superiore all'ASA da solo.</p>
-  </div>
-
-  <div class="tool">
-    <h3>Calcola il punteggio NHFS</h3>
-    <div class="src">Maxwell MJ, et al. Br J Anaesth 2008; ricalibrazione Moppett IK, et al. Br J Anaesth 2012</div>
-    <div class="field">
-      <label class="flabel">Et&agrave;</label>
-      <select id="nhfs-age">
-        <option value="0">&le;65 anni</option>
-        <option value="3">66&ndash;85 anni</option>
-        <option value="4">&ge;86 anni</option>
-      </select>
-    </div>
-    <div class="chk"><input type="checkbox" id="nhfs-male"><label for="nhfs-male">Sesso maschile</label><span class="pts">+1</span></div>
-    <div class="chk"><input type="checkbox" id="nhfs-hb"><label for="nhfs-hb">Emoglobina all'ingresso &le;10 g/dl</label><span class="pts">+1</span></div>
-    <div class="field">
-      <label class="flabel">Abbreviated Mental Test Score (AMTS)</label>
-      <select id="nhfs-amts-score">
-        <option value="10">10/10</option>
-        <option value="9">9/10</option>
-        <option value="8">8/10</option>
-        <option value="7">7/10</option>
-        <option value="6">6/10</option>
-        <option value="5">5/10</option>
-        <option value="4">4/10</option>
-        <option value="3">3/10</option>
-        <option value="2">2/10</option>
-        <option value="1">1/10</option>
-        <option value="0">0/10</option>
-      </select>
-      <p class="note" style="margin-top:8px;"><strong>Le 10 domande dell'AMTS</strong> (1 punto per ogni risposta corretta): 1) Et&agrave; del paziente &middot; 2) Ora approssimativa (all'ora pi&ugrave; vicina) &middot; 3) Un indirizzo da far ripetere alla fine del test (es. "Via Roma 42") &middot; 4) Anno corrente &middot; 5) Nome dell'ospedale/luogo in cui si trova &middot; 6) Riconoscimento di due persone presenti (es. medico, infermiere) &middot; 7) Data di nascita &middot; 8) Anno di un evento storico noto (es. inizio di una guerra mondiale) &middot; 9) Nome dell'attuale capo di Stato/Presidente &middot; 10) Contare a ritroso da 20 a 1 senza errori.</p>
-    </div>
-    <div class="chk"><input type="checkbox" id="nhfs-institution"><label for="nhfs-institution">Residente in struttura assistenziale/istituzionale</label><span class="pts">+1</span></div>
-    <div class="chk"><input type="checkbox" id="nhfs-comorbid"><label for="nhfs-comorbid">&ge;2 comorbilit&agrave; significative</label><span class="pts">+1</span></div>
-    <div class="chk"><input type="checkbox" id="nhfs-malignancy"><label for="nhfs-malignancy">Neoplasia attiva o trattata negli ultimi 20 anni</label><span class="pts">+1</span></div>
-    <div class="result" id="nhfs-result"></div>
-    <p class="note">Formula di mortalit&agrave; a 30 giorni utilizzata (ricalibrata): 100 / (1 + e<sup>[5,012 &minus; (NHFS &times; 0,481)]</sup>). Punteggio 0&ndash;10; mediana tipica nella popolazione con frattura di femore &asymp;4&ndash;5.</p>
-  </div>
-
-  <div class="section-head"><h2>Scelta della tecnica anestesiologica: cosa dice l'evidenza</h2></div>
-  <div class="callout ok">
-    <span class="lbl">Trial REGAIN e RAGA (dati 2024-2026)</span>
-    I due maggiori trial randomizzati multicentrici su anestesia spinale vs generale per chirurgia della frattura di femore <strong>non hanno trovato differenze significative</strong> in sopravvivenza a 30&ndash;60 giorni n&eacute; nell'incidenza di delirio post-operatorio tra le due tecniche. Anche per polmonite e altre complicanze maggiori l'evidenza resta sovrapponibile tra le due tecniche. La scelta pu&ograve; quindi basarsi su fattori individuali (anticoagulazione, preferenza del paziente, esperienza dell'operatore) pi&ugrave; che su un presunto vantaggio univoco di una tecnica sull'altra.
-  </div>
-
-  <div class="section-head"><h2>Blocchi periferici: un beneficio più solido</h2></div>
-  <div class="card">
-    <p class="note" style="margin-top:0;">A differenza della scelta spinale/generale, i <strong>blocchi periferici</strong> (blocco del compartimento della fascia iliaca &mdash; FICB, blocco del gruppo nervoso pericapsulare &mdash; PENG, blocco femorale) mostrano un beneficio pi&ugrave; consistente: riduzione del consumo di oppioidi e dei punteggi di dolore precoce, particolarmente utili anche solo per l'analgesia durante il posizionamento per l'anestesia spinale (un momento spesso molto doloroso in questi pazienti). Il confronto diretto PENG vs FICB non mostra al momento una superiorit&agrave; chiara e consistente di uno sull'altro tra gli studi disponibili.</p>
-  </div>
-
-  <div class="section-head"><h2>Altri elementi chiave nella gestione perioperatoria</h2></div>
-  <div class="card">
-    <p class="note" style="margin-top:0;"><strong>Tempistica chirurgica</strong>: la chirurgia precoce (tipicamente entro 36&ndash;48h dall'ammissione, secondo le principali linee guida nazionali) &egrave; associata a minore mortalit&agrave; e minori complicanze rispetto a un ritardo evitabile. <strong>Anemia e coagulazione</strong>: correggere quando possibile prima dell'intervento, senza ritardare eccessivamente la chirurgia per questo motivo. <strong>Delirium</strong>: fattore di rischio maggiore per esiti avversi, da prevenire con misure multicomponente (orientamento, mobilizzazione precoce, controllo del dolore, evitare la contenzione e i farmaci ad alto rischio anticolinergico/sedativo quando possibile).</p>
-  </div>
-</section>
-
-<!-- ============ REFS ============ -->
-<section class="view" id="view-refs">
-  <div class="section-head"><h2>Bibliografia principale</h2></div>
-  <div class="tbl-wrap">
-    <table><tbody>
-      <tr><td><strong>Quadro generale:</strong> 2024 AHA/ACC/ACS/ASNC/HRS/SCA/SCCT/SCMR/SVM Guideline for Perioperative Cardiovascular Management for Noncardiac Surgery.</td></tr>
-      <tr><td>Preoperative Diagnostic Assessment of Patients with Cardiovascular Risk Factors Undergoing Noncardiac Surgery: A 2025 Update. Methodist DeBakey Cardiovascular Journal.</td></tr>
-      <tr><td><strong>RCRI:</strong> Lee TH, et al. Derivation and prospective validation of a simple index for prediction of cardiac risk of major noncardiac surgery. Circulation. 1999;100:1043-1049.</td></tr>
-      <tr><td><strong>Gupta MICA / ACS NSQIP:</strong> Gupta PK, et al. Development and validation of a risk calculator for prediction of cardiac risk after surgery. Circulation. 2011;124:381-387.</td></tr>
-      <tr><td>Bilimoria KY, et al. Development and evaluation of the universal ACS NSQIP surgical risk calculator. J Am Coll Surg. 2013;217:833-842.</td></tr>
-      <tr><td><strong>ARISCAT:</strong> Canet J, et al. Prediction of postoperative pulmonary complications in a population-based surgical cohort. Anesthesiology. 2010;113:1338-1350.</td></tr>
-      <tr><td><strong>DASI:</strong> Hlatky MA, et al. A brief self-administered questionnaire to determine functional capacity (the Duke Activity Status Index). Am J Cardiol. 1989;64:651-654.</td></tr>
-      <tr><td><strong>mFI-5:</strong> Subramaniam S, et al. New 5-Factor Modified Frailty Index Using American College of Surgeons NSQIP Data. J Am Coll Surg. 2018;226:173-181.</td></tr>
-      <tr><td><strong>STOP-BANG:</strong> Chung F, et al. STOP questionnaire: a tool to screen patients for obstructive sleep apnea. Anesthesiology. 2008;108:812-821.</td></tr>
-      <tr><td><strong>Apfel score:</strong> Apfel CC, et al. A simplified risk score for predicting postoperative nausea and vomiting. Anesthesiology. 1999;91:693-700.</td></tr>
-      <tr><td><strong>NHFS:</strong> Maxwell MJ, Moran CG, Moppett IK. Development and validation of a preoperative scoring system to predict 30 day mortality in patients undergoing hip fracture surgery. Br J Anaesth. 2008;101:511-517.</td></tr>
-      <tr><td>Wiles MD, Moran CG, Sahota O, Moppett IK. Nottingham Hip Fracture Score as a predictor of one year mortality. Br J Anaesth. 2011;106:501-504.</td></tr>
-      <tr><td>Moppett IK, et al. Nottingham Hip Fracture Score: longitudinal and multi-centre assessment. Br J Anaesth. 2012;109:546-550.</td></tr>
-      <tr><td>Performance of the Nottingham hip fracture score (NHFS) as a predictor of 30-day mortality: Brazilian cohort. Scientific Reports. 2025.</td></tr>
-      <tr><td><strong>Anestesia frattura di femore:</strong> Neuman MD, et al. Comparing Two Types of Anesthesia for Hip Fracture Surgery &ndash; The REGAIN Trial. NEJM/PCORI. 2025-2026.</td></tr>
-      <tr><td>Effect of Regional Anesthesia vs. General Anesthesia Technique on Perioperative Outcomes in Geriatric Patients With Hip Fracture: Narrative Review. Anesthesiology Research and Practice. 2026.</td></tr>
-      <tr><td>Pericapsular Nerve Group (PENG) Block Versus Suprainguinal Fascia Iliaca Block (SI-FICB) for Perioperative Analgesia in Hip Fracture Surgery: Systematic Review and Meta-Analysis. 2025.</td></tr>
-    </tbody></table>
-  </div>
-  <div class="callout avoid">
-    <span class="lbl">Uso clinico</span>
-    Strumento di consultazione rapida per uso professionale: non sostituisce il giudizio clinico n&eacute; i protocolli locali.
-  </div>
-</section>
-
+<div class="note"><strong>Uso clinico.</strong> Strumenti di supporto alla decisione per uso professionale: non sostituiscono il giudizio clinico né i protocolli locali. Ogni app si apre in una nuova scheda.</div>
 </main>
 
 <footer>
-  <div>Valutazione Preoperatoria &mdash; unisce le app &laquo;Calcolatori di Rischio Perioperatorio&raquo; e &laquo;Valutazione Preoperatoria&raquo;. App di riferimento clinico &mdash; uso professionale. I calcolatori interattivi riproducono formule pubblicate e validate; verificare sempre input e risultato prima di un uso clinico.</div>
+vpennestri-lab · Valutazione Preoperatoria
 </footer>
 
-<script>
-document.addEventListener("click",function(e){var g=e.target.closest("[data-go]");if(g){e.preventDefault();var b=document.querySelector('nav.tabs button[data-view="'+g.dataset.go+'"]');if(b)b.click();}});
-/* ===== RCRI ===== */
-const RCRI_ITEMS = [
-  {id:"hr-surgery", label:"Chirurgia ad alto rischio (intraperitoneale, intratoracica, vascolare sovrainguinale)"},
-  {id:"ischemic", label:"Cardiopatia ischemica nota"},
-  {id:"chf", label:"Scompenso cardiaco congestizio"},
-  {id:"cvd", label:"Malattia cerebrovascolare (ictus/TIA)"},
-  {id:"insulin", label:"Diabete in terapia insulinica"},
-  {id:"renal", label:"Insufficienza renale (creatinina &gt;2 mg/dl)"}
-];
-document.getElementById("rcri-items").innerHTML = RCRI_ITEMS.map(it=>`
-  <div class="chk"><input type="checkbox" id="rcri-${it.id}"><label for="rcri-${it.id}">${it.label}</label><span class="pts">+1</span></div>
-`).join("");
-
-function renderRCRI(){
-  let n = 0;
-  RCRI_ITEMS.forEach(it=>{ if(document.getElementById("rcri-"+it.id).checked) n++; });
-  const classes = ["Classe I","Classe II","Classe III","Classe IV"];
-  const risks = ["basso (&asymp;0,4%)","basso-moderato (&asymp;1%)","moderato (&asymp;2,4%)","elevato (&asymp;5,4% o superiore)"];
-  const idx = Math.min(n,3);
-  const riskClass = n===0 ? "risk-low" : (n<=1 ? "risk-low" : (n===2 ? "risk-mid" : "risk-high"));
-  document.getElementById("rcri-result").innerHTML = `
-    <div class="big">${n} punt${n===1?"o":"i"}</div>
-    <span class="risk-label ${riskClass}">${classes[idx]} &mdash; rischio ${risks[idx]} di evento cardiaco maggiore</span>
-  `;
-}
-RCRI_ITEMS.forEach(it=>document.getElementById("rcri-"+it.id).addEventListener("change", renderRCRI));
-renderRCRI();
-
-/* ===== ARISCAT ===== */
-function renderAriscat(){
-  const age = parseInt(document.getElementById("ar-age").value);
-  const spo2 = parseInt(document.getElementById("ar-spo2").value);
-  const incision = parseInt(document.getElementById("ar-incision").value);
-  const duration = parseInt(document.getElementById("ar-duration").value);
-  const infection = document.getElementById("ar-infection").checked ? 17 : 0;
-  const anemia = document.getElementById("ar-anemia").checked ? 11 : 0;
-  const emergency = document.getElementById("ar-emergency").checked ? 8 : 0;
-  const total = age+spo2+incision+duration+infection+anemia+emergency;
-  let cat, riskClass, riskPct;
-  if(total<26){cat="Basso rischio"; riskClass="risk-low"; riskPct="&asymp;1,6%";}
-  else if(total<45){cat="Rischio intermedio"; riskClass="risk-mid"; riskPct="&asymp;13,3%";}
-  else {cat="Alto rischio"; riskClass="risk-high"; riskPct="&asymp;42,1%";}
-  document.getElementById("ariscat-result").innerHTML = `
-    <div class="big">${total} punti</div>
-    <span class="risk-label ${riskClass}">${cat} di complicanze polmonari post-operatorie (${riskPct})</span>
-  `;
-}
-["ar-age","ar-spo2","ar-incision","ar-duration"].forEach(id=>document.getElementById(id).addEventListener("change", renderAriscat));
-["ar-infection","ar-anemia","ar-emergency"].forEach(id=>document.getElementById(id).addEventListener("change", renderAriscat));
-renderAriscat();
-
-/* ===== DASI ===== */
-const DASI_ITEMS = [
-  {id:"selfcare", label:"Prendersi cura di s&eacute; (mangiare, vestirsi, lavarsi, uso del bagno)", w:2.75},
-  {id:"indoor", label:"Camminare in casa", w:1.75},
-  {id:"block", label:"Camminare 1&ndash;2 isolati in piano", w:2.75},
-  {id:"stairs", label:"Salire una rampa di scale o una salita", w:5.50},
-  {id:"run", label:"Correre per un breve tratto", w:8.00},
-  {id:"lightwork", label:"Lavori domestici leggeri (spolverare, lavare i piatti)", w:2.70},
-  {id:"modwork", label:"Lavori domestici moderati (aspirapolvere, spazzare, portare la spesa)", w:3.50},
-  {id:"heavywork", label:"Lavori domestici pesanti (lavare i pavimenti, spostare mobili)", w:8.00},
-  {id:"yardwork", label:"Lavori in giardino (rastrellare, spingere il tosaerba)", w:4.50},
-  {id:"sex", label:"Avere rapporti sessuali", w:5.25},
-  {id:"moderate_sport", label:"Attivit&agrave; ricreative moderate (golf, bowling, danza, tennis in doppio)", w:6.00},
-  {id:"strenuous_sport", label:"Sport intensi (nuoto, tennis singolo, calcio, basket, sci)", w:7.50}
-];
-document.getElementById("dasi-items").innerHTML = DASI_ITEMS.map(it=>`
-  <div class="chk"><input type="checkbox" id="dasi-${it.id}"><label for="dasi-${it.id}">${it.label}</label><span class="pts">${it.w.toFixed(2)}</span></div>
-`).join("");
-
-function renderDASI(){
-  let score = 0;
-  DASI_ITEMS.forEach(it=>{ if(document.getElementById("dasi-"+it.id).checked) score += it.w; });
-  const vo2peak = 0.43*score + 9.6;
-  const mets = vo2peak/3.5;
-  const riskClass = mets>=4 ? "risk-low" : "risk-mid";
-  const note = mets>=4 ? "capacit&agrave; funzionale adeguata (&ge;4 METs)" : "capacit&agrave; funzionale ridotta (&lt;4 METs): considerare approfondimento cardiologico se indicato dal quadro clinico";
-  document.getElementById("dasi-result").innerHTML = `
-    <div class="big">DASI ${score.toFixed(2)}</div>
-    <span class="risk-label ${riskClass}">&asymp;${mets.toFixed(1)} METs stimati &mdash; ${note}</span>
-  `;
-}
-DASI_ITEMS.forEach(it=>document.getElementById("dasi-"+it.id).addEventListener("change", renderDASI));
-renderDASI();
-
-/* ===== mFI-5 ===== */
-const MFI_ITEMS = [
-  {id:"functional", label:"Stato funzionale non indipendente (necessita di assistenza nelle attivit&agrave; quotidiane)"},
-  {id:"diabetes", label:"Diabete mellito (in terapia orale o insulinica)"},
-  {id:"copd", label:"BPCO o polmonite in atto/recente"},
-  {id:"chf", label:"Scompenso cardiaco congestizio negli ultimi 30 giorni"},
-  {id:"htn", label:"Ipertensione arteriosa in terapia farmacologica"}
-];
-document.getElementById("mfi-items").innerHTML = MFI_ITEMS.map(it=>`
-  <div class="chk"><input type="checkbox" id="mfi-${it.id}"><label for="mfi-${it.id}">${it.label}</label><span class="pts">+1</span></div>
-`).join("");
-
-function renderMFI(){
-  let n = 0;
-  MFI_ITEMS.forEach(it=>{ if(document.getElementById("mfi-"+it.id).checked) n++; });
-  const score = (n/5).toFixed(2);
-  const riskClass = n<=1 ? "risk-low" : (n===2 ? "risk-mid" : "risk-high");
-  const label = n<=1 ? "Fragilit&agrave; bassa" : (n===2 ? "Fragilit&agrave; moderata" : "Fragilit&agrave; elevata");
-  document.getElementById("mfi-result").innerHTML = `
-    <div class="big">${n}/5 (mFI-5 = ${score})</div>
-    <span class="risk-label ${riskClass}">${label}</span>
-  `;
-}
-MFI_ITEMS.forEach(it=>document.getElementById("mfi-"+it.id).addEventListener("change", renderMFI));
-renderMFI();
-
-/* ===== STOP-BANG ===== */
-const SB_ITEMS = [
-  {id:"snore", label:"Russamento intenso (udibile a porte chiuse)"},
-  {id:"tired", label:"Stanchezza/sonnolenza diurna frequente"},
-  {id:"observed", label:"Apnee osservate durante il sonno"},
-  {id:"pressure", label:"Ipertensione arteriosa (diagnosticata o in trattamento)"},
-  {id:"bmi", label:"BMI &gt;35 kg/m&sup2;"},
-  {id:"age", label:"Et&agrave; &gt;50 anni"},
-  {id:"neck", label:"Circonferenza del collo &gt;40 cm"},
-  {id:"male", label:"Sesso maschile"}
-];
-document.getElementById("stopbang-items").innerHTML = SB_ITEMS.map(it=>`
-  <div class="chk"><input type="checkbox" id="sb-${it.id}"><label for="sb-${it.id}">${it.label}</label><span class="pts">+1</span></div>
-`).join("");
-
-function renderStopBang(){
-  let n = 0;
-  SB_ITEMS.forEach(it=>{ if(document.getElementById("sb-"+it.id).checked) n++; });
-  let cat, riskClass;
-  if(n<=2){cat="Basso rischio di OSAS"; riskClass="risk-low";}
-  else if(n<=4){cat="Rischio intermedio di OSAS"; riskClass="risk-mid";}
-  else {cat="Alto rischio di OSAS"; riskClass="risk-high";}
-  document.getElementById("stopbang-result").innerHTML = `
-    <div class="big">${n}/8</div>
-    <span class="risk-label ${riskClass}">${cat}</span>
-  `;
-}
-SB_ITEMS.forEach(it=>document.getElementById("sb-"+it.id).addEventListener("change", renderStopBang));
-renderStopBang();
-
-/* ===== APFEL ===== */
-const APFEL_ITEMS = [
-  {id:"female", label:"Sesso femminile"},
-  {id:"ponv_history", label:"Storia di PONV o cinetosi (mal d'auto/mare)"},
-  {id:"nonsmoker", label:"Non fumatore"},
-  {id:"opioids", label:"Uso previsto di oppioidi post-operatori"}
-];
-document.getElementById("apfel-items").innerHTML = APFEL_ITEMS.map(it=>`
-  <div class="chk"><input type="checkbox" id="apfel-${it.id}"><label for="apfel-${it.id}">${it.label}</label><span class="pts">+1</span></div>
-`).join("");
-
-function renderApfel(){
-  let n = 0;
-  APFEL_ITEMS.forEach(it=>{ if(document.getElementById("apfel-"+it.id).checked) n++; });
-  const pcts = ["10%","21%","39%","61%","79%"];
-  const riskClass = n<=1 ? "risk-low" : (n===2 ? "risk-mid" : "risk-high");
-  document.getElementById("apfel-result").innerHTML = `
-    <div class="big">${n}/4 fattori</div>
-    <span class="risk-label ${riskClass}">Rischio di PONV stimato &asymp;${pcts[n]}</span>
-  `;
-}
-APFEL_ITEMS.forEach(it=>document.getElementById("apfel-"+it.id).addEventListener("change", renderApfel));
-renderApfel();
-
-/* ===== NHFS ===== */
-const NHFS_CHECKS = ["nhfs-male","nhfs-hb","nhfs-institution","nhfs-comorbid","nhfs-malignancy"];
-function renderNHFS(){
-  const age = parseInt(document.getElementById("nhfs-age").value);
-  let n = age;
-  NHFS_CHECKS.forEach(id=>{ if(document.getElementById(id).checked) n++; });
-  const amtsScore = parseInt(document.getElementById("nhfs-amts-score").value);
-  if(amtsScore<=6) n++;
-  const mortality = 100/(1+Math.exp(5.012-(n*0.481)));
-  const riskClass = n<=4 ? "risk-low" : (n<=6 ? "risk-mid" : "risk-high");
-  document.getElementById("nhfs-result").innerHTML = `
-    <div class="big">NHFS ${n}/10</div>
-    <span class="risk-label ${riskClass}">Mortalit&agrave; a 30 giorni stimata &asymp;${mortality.toFixed(1)}%</span>
-  `;
-}
-document.getElementById("nhfs-age").addEventListener("change", renderNHFS);
-document.getElementById("nhfs-amts-score").addEventListener("change", renderNHFS);
-NHFS_CHECKS.forEach(id=>document.getElementById(id).addEventListener("change", renderNHFS));
-renderNHFS();
-
-/* ===== TABS ===== */
-const tabs = document.querySelectorAll("nav.tabs button");
-tabs.forEach(btn=>{
-  btn.addEventListener("click", ()=>{
-    tabs.forEach(b=>b.classList.remove("active"));
-    btn.classList.add("active");
-    document.querySelectorAll("section.view").forEach(v=>v.classList.remove("active"));
-    document.getElementById("view-"+btn.dataset.view).classList.add("active");
-    window.scrollTo({top:0,behavior:"instant"});
-  });
-});
-</script>
 </body>
 </html>
