@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b524f">
+<title>Quando rinviare la chirurgia elettiva · Valutazione Preoperatoria</title>
+<meta name="claude:search" content="Elenco consultabile di condizioni cliniche con l'intervallo minimo raccomandato prima di un intervento chirurgico elettivo. Si cerca per parola chiave o si filtra per area; ogni voce si apre e mostra fonte, classe di raccomandazione e note. Schede verdi su fondo chiaro, in italiano.">
+<style>
+:root{
+--bg:#f4f6f8;--card:#ffffff;--ink:#1a2733;--ink-soft:#5b6b78;--line:#e2e8ee;
+--accent:#0f6e6c;--accent-dark:#0b524f;--warn-bg:#fff8e6;--warn-line:#f0dfae;--warn-ink:#6b5820;
+}
+*{box-sizing:border-box;}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;}
+header{background:linear-gradient(135deg,#0b524f,#0f6e6c 55%,#137d78);color:#fff;padding:28px 20px 24px;text-align:center;}
+header .back{display:inline-block;color:#d6ece9;font-size:13px;text-decoration:none;margin-bottom:10px;}
+header h1{margin:0 0 6px;font-size:24px;font-weight:700;}
+header p{color:#d6ece9;font-size:14px;max-width:620px;margin:0 auto;}
+main{max-width:820px;margin:0 auto;padding:20px 16px 48px;}
+.tools{position:sticky;top:0;background:var(--bg);padding:10px 0 12px;z-index:5;}
+input[type=search]{width:100%;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);}
+input[type=search]:focus{outline:2px solid var(--accent);border-color:var(--accent);}
+.chips{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;margin-top:10px;padding-bottom:4px;scrollbar-width:none;}
+.chips::-webkit-scrollbar{display:none;}
+.chip{flex:0 0 auto;}
+.chip{font-size:13px;font-weight:600;padding:7px 12px;border-radius:999px;border:1px solid var(--accent);background:#fff;color:var(--accent);cursor:pointer;-webkit-appearance:none;appearance:none;}
+.chip.on{background:var(--accent);color:#fff;}
+.count{font-size:12px;color:var(--ink-soft);margin-top:8px;}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden;}
+.item summary{list-style:none;cursor:pointer;padding:14px 16px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;color:var(--ink);}
+.item summary::-webkit-details-marker{display:none;}
+.item .area{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);grid-column:1/3;}
+.item .cond{font-size:16px;font-weight:650;}
+.item .delay{grid-column:1/2;font-size:14px;color:var(--accent-dark);font-weight:600;}
+.item .lvl{grid-row:2/4;grid-column:2;font-size:11px;font-weight:700;padding:4px 8px;border-radius:6px;white-space:nowrap;color:#fff;}
+.lvl.alta{background:#0f6e6c;}
+.lvl.media{background:#b7791f;}
+.lvl.bassa{background:#7a8691;}
+.item .body{padding:0 16px 14px;font-size:14px;color:var(--ink-soft);border-top:1px solid var(--line);}
+.item .body p{margin:10px 0 0;}
+.item .body b{color:var(--ink);}
+.item .body a{color:var(--accent);}
+.legend{font-size:12px;color:var(--ink-soft);margin:14px 0 4px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;}
+.legend .lvl{font-size:11px;font-weight:700;padding:3px 7px;border-radius:6px;color:#fff;}
+.note{margin-top:24px;background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:10px;padding:14px 16px;font-size:13px;color:var(--warn-ink);}
+.empty{text-align:center;color:var(--ink-soft);padding:24px;}
+footer{text-align:center;font-size:12px;color:#9aa6b0;padding:0 24px 32px;}
+</style>
+</head>
+<body>
+
+<header>
+<a class="back" href="../">← Valutazione Preoperatoria</a>
+<h1>Quando rinviare la chirurgia elettiva</h1>
+<p>Intervalli minimi raccomandati prima di un intervento elettivo non cardiaco, per condizione clinica, con fonte e forza dell'evidenza.</p>
+</header>
+
+<main>
+<div class="tools">
+<input type="search" id="q" placeholder="Cerca: stent, ictus, COVID, HbA1c, fumo…" aria-label="Cerca condizione" autocomplete="off">
+<div class="chips" id="chips"></div>
+<div class="count" id="count"></div>
+</div>
+
+<div class="legend">Evidenza:
+<span class="lvl alta">Alta</span> linee guida, classe I / livello A
+<span class="lvl media">Moderata</span> linee guida, classe I con livello B–C o classe IIa
+<span class="lvl bassa">Bassa</span> classe IIb, registri, studi osservazionali, consenso
+</div>
+
+<div id="list"></div>
+
+<div class="note"><strong>Uso clinico.</strong> Gli intervalli valgono per la chirurgia elettiva. Per la chirurgia tempo-sensibile od oncologica il rinvio va bilanciato con il danno del ritardo, in discussione multidisciplinare. Strumento di supporto alla decisione: non sostituisce il giudizio clinico né i protocolli locali. Fonti verificate a dicembre 2026.</div>
+</main>
+
+<footer>vpennestri-lab · Valutazione Preoperatoria · Quando rinviare</footer>
+
+<script>
+const S = {
+  esc: ['ESC 2022 (Halvorsen et al., Eur Heart J 2022;43:3826)', 'https://repisalud.isciii.es/bitstreams/83a2999f-e981-4e81-8d00-8bfb0cf901a9/download'],
+  escSum: ['Sintesi ACC delle linee guida ESC 2022', 'https://www.acc.org/latest-in-cardiology/ten-points-to-remember/2022/09/01/13/18/2022-esc-guidelines-on-noncardiac-surgery-esc-2022'],
+  acc: ['ACC/AHA 2024 (Thompson et al., Circulation 2024;150:e351)', 'https://professional.heart.org/-/media/PHD-Files-2/Science-News/Clinical-Update-Slides/2024-Guideline-for-Perioperative-Cardiovascular-Management-slide-set.pdf?sc_lang=en'],
+  acc14: ['ACC/AHA 2014 (Circulation 2014;130:e278)', 'https://pubmed.ncbi.nlm.nih.gov/25085961/'],
+  glance: ['Glance et al., JAMA Surg 2024', 'https://jamanetwork.com/journals/jamasurgery/fullarticle/2825368'],
+  aha21: ['AHA/ASA Scientific Statement (Benesch et al., Circulation 2021;143:e923)', 'https://www.acc.org/latest-in-cardiology/ten-points-to-remember/2021/04/19/16/53/perioperative-neurological-evaluation'],
+  covid: ['ASA/APSF 2023', 'https://www.apsf.org/news-updates/asa-and-apsf-joint-statement-on-elective-surgery-and-anesthesia-for-patients-after-covid-19-infection/'],
+  uri: ['Lee et al., Ther Clin Risk Manag 2020', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7754252'],
+  vte: ['Berry et al., J Thromb Haemost 2023', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11000626'],
+  cpoc: ['CPOC 2021', 'https://cpoc.org.uk/sites/cpoc/files/documents/2021-05/CPOC-Diabetes-Guideline2021.pdf'],
+  dhat: ['Dhatariya e Brown 2022', 'https://diabetesonthenet.com/wp-content/uploads/DPC_24-1_13-14.pdf'],
+  glp: ['Kindel et al., multisocietaria, Surg Endosc 2025', 'https://link.springer.com/10.1007/s00464-024-11263-2'],
+  anemia: ['Muñoz et al., Anaesthesia 2017', 'https://discovery-pp.ucl.ac.uk/1534354/1/Richards_Mu-oz_et_al-2017-Anaesthesia.pdf'],
+  who: ['OMS 2020', 'https://www.who.int/news-room/detail/20-01-2020-smoking-greatly-increases-risk-of-complications-after-surgery'],
+  alc: ['Cochrane 2018 (Egholm et al.)', 'https://www.cochrane.org/CD008343/ADDICTN_effects-perioperative-alcohol-cessation-interventions-postoperative-complications-following-surgery'],
+  preg: ['ACOG Committee Opinion 775, 2019 (riportata da revisione UKZN 2022)', 'https://anaesthetics.ukzn.ac.za/wp-content/uploads/2022/11/2022-09-30-Non-obstetric-surgery-for-the-obstetric-patient-Essa-Safwana.pdf']
+};
+
+// lvl: alta | media | bassa
+const D = [
+ {a:'Cardiovascolare', c:'SCA in atto o recente', d:'Rivascolarizzare e rinviare l\'intervento', l:'media', f:'ACC/AHA 2024: classe 1, C-LD. Nessun intervallo fisso nelle linee guida 2022 e 2024.', n:'Dato storico: almeno 60 giorni dopo IMA senza rivascolarizzazione (ACC/AHA 2014, nel testo). Glance 2024: rischio più basso a 3–6 mesi dopo NSTEMI negli over 67.', s:['acc','acc14','glance'], k:'infarto ima stemi nstemi sindrome coronarica acuta 60 giorni'},
+ {a:'Cardiovascolare', c:'Angioplastica con solo pallone', d:'Almeno 14 giorni', l:'media', f:'ACC/AHA 2024: classe 1, C-LD.', n:'', s:['acc'], k:'pci poba pallone angioplastica'},
+ {a:'Cardiovascolare', c:'Stent coronarico (BMS o DES) da meno di 30 giorni', d:'Non operare se serve sospendere un antiaggregante', l:'media', f:'ACC/AHA 2024: classe 3 (danno), B-NR.', n:'', s:['acc'], k:'stent pci dapt antiaggregante'},
+ {a:'Cardiovascolare', c:'PCI elettiva con DES (sindrome coronarica cronica)', d:'6 mesi', l:'alta', f:'ESC 2022: I-A. ACC/AHA 2024: 2a, B-NR, se va sospeso almeno un antiaggregante.', n:'Chirurgia tempo-sensibile: dopo almeno 1 mese di DAPT (ESC I-B), o almeno 3 mesi se il ritardo è più rischioso (ACC/AHA 2b, B-NR).', s:['escSum','acc'], k:'stent des pci dapt angina cronica'},
+ {a:'Cardiovascolare', c:'PCI con DES per SCA', d:'12 mesi', l:'alta', f:'ESC 2022: I-A. ACC/AHA 2024: classe 1, B-NR.', n:'Chirurgia tempo-sensibile: almeno 3 mesi di DAPT ininterrotta (ESC IIa).', s:['escSum','acc'], k:'stent des pci dapt infarto sca'},
+ {a:'Cardiovascolare', c:'Scompenso cardiaco acuto o scompensato', d:'Fino a stabilizzazione', l:'media', f:'ACC/AHA 2024: condizione cardiaca attiva. ESC 2022: ecocardiogramma se dispnea o edemi con peptidi natriuretici elevati (I-C).', n:'', s:['acc','escSum'], k:'scompenso insufficienza cardiaca hf bnp'},
+ {a:'Cardiovascolare', c:'Valvulopatia severa (stenosi aortica e altre)', d:'Valutare la correzione valvolare prima dell\'intervento', l:'media', f:'ESC 2022: IIa per stenosi aortica severa asintomatica prima di chirurgia ad alto rischio; I per insufficienza aortica severa con disfunzione ventricolare e per stenosi mitralica reumatica sintomatica.', n:'Decisione in Heart Team. Stenosi aortica sintomatica e chirurgia tempo-sensibile: valvuloplastica come ponte (IIb).', s:['esc'], k:'stenosi aortica tavi valvola insufficienza mitralica'},
+ {a:'Cardiovascolare', c:'TV sostenuta sintomatica o indicazione a pacing', d:'Ablazione o impianto prima dell\'intervento', l:'media', f:'ESC 2022: I per la TV monomorfa sostenuta, IIa per il pacing.', n:'', s:['esc'], k:'aritmia tachicardia ventricolare pacemaker bav'},
+ {a:'Cardiovascolare', c:'PA ≥ 180/110 mmHg prima del giorno dell\'intervento', d:'Considerare il rinvio fino a miglior controllo', l:'bassa', f:'ACC/AHA 2024: 2b, C-LD, in chirurgia a rischio elevato con fattori di rischio cardiovascolare.', n:'ESC 2022: si può non rinviare per ipertensione di grado 1–2 (IIb).', s:['acc','esc'], k:'pressione arteriosa ipertensione'},
+ {a:'Neurologico', c:'Ictus ischemico o TIA', d:'Almeno 3 mesi (ACC/AHA); 6 mesi, meglio 9 (AHA/ASA)', l:'media', f:'ACC/AHA 2024: 2a, B-NR, dall\'evento più recente. AHA/ASA 2021: almeno 6 mesi, preferibilmente 9.', n:'Le due fonti divergono; entrambe si basano su registri.', s:['acc','aha21'], k:'stroke ictus cerebrale tia'},
+ {a:'Neurologico', c:'Stenosi carotidea sintomatica > 70% (ictus o TIA < 6 mesi)', d:'Rivascolarizzare prima dell\'intervento', l:'media', f:'', n:'Stenosi asintomatica: gestione incerta.', s:['aha21'], k:'carotide tea stenting tia'},
+ {a:'Respiratorio', c:'COVID-19', d:'Almeno 2 settimane', l:'bassa', f:'Da 2 a 7 settimane: solo pazienti e interventi a basso rischio, con consenso condiviso. Oltre 7 settimane: rinviare ancora se i sintomi persistono.', n:'Stimare il rischio con SORT-2 o ACS-NSQIP. Vaccinazione completa almeno 2 settimane prima.', s:['covid'], k:'covid sars-cov-2 coronavirus infezione'},
+ {a:'Respiratorio', c:'Infezione delle alte vie aeree nel bambino', d:'1–2 settimane senza sintomi', l:'bassa', f:'Almeno 2 settimane se il torace è patologico.', n:'Non esiste una linea guida basata su evidenze; studio retrospettivo monocentrico su 267 bambini.', s:['uri'], k:'uri raffreddore pediatria bambino vie aeree'},
+ {a:'Trombosi', c:'TEV acuto (TVP o embolia polmonare)', d:'Idealmente dopo almeno 3 mesi di anticoagulazione', l:'bassa', f:'Recidiva senza anticoagulazione: oltre 20% all\'anno nelle prime 6 settimane, 10–15% tra 6 settimane e 3 mesi.', n:'', s:['vte'], k:'tvp ep embolia trombosi venosa tev'},
+ {a:'Metabolico', c:'Diabete con HbA1c ≥ 69 mmol/mol (8,5%)', d:'Ottimizzare prima dell\'invio a chirurgia, se sicuro', l:'bassa', f:'HbA1c misurata entro 3 mesi dall\'invio.', n:'Se il valore non è raggiungibile in sicurezza, rivalutare dopo 3 mesi (Dhatariya 2022).', s:['cpoc','dhat'], k:'diabete hba1c emoglobina glicata glicemia'},
+ {a:'Farmaci', c:'SGLT2-inibitori', d:'Sospendere 3–4 giorni prima', l:'media', f:'ACC/AHA 2024: classe 1, C-LD. Canagliflozin, dapagliflozin, empagliflozin almeno 3 giorni; ertugliflozin almeno 4. CPOC 2021: giorno prima e giorno dell\'intervento.', n:'Rischio di chetoacidosi euglicemica. Se non sospesi, valutare il rinvio (pratica comune, non raccomandazione esplicita).', s:['acc','cpoc'], k:'gliflozine dapagliflozin empagliflozin canagliflozin sglt2'},
+ {a:'Farmaci', c:'GLP-1 agonisti', d:'Di norma nessun rinvio: proseguire', l:'bassa', f:'Consenso di ASA, AGA, ASMBS, ISPCOP, SAGES; non basato su evidenze.', n:'Alto rischio (titolazione, dosi alte, formulazioni settimanali, sintomi gastrointestinali): se si sospende, il giorno dell\'intervento (giornalieri) o 1 settimana prima (settimanali); liquidi chiari per almeno 24 h; ecografia gastrica; induzione a sequenza rapida o rinvio se lo stomaco è pieno.', s:['glp'], k:'semaglutide liraglutide tirzepatide ozempic glp1 glp-1'},
+ {a:'Ematologico', c:'Anemia (Hb < 13 g/dL) prima di chirurgia maggiore', d:'Rinviare per diagnosi e terapia; circa 4 settimane in chirurgia benigna', l:'bassa', f:'Obiettivo Hb ≥ 13 g/dL in entrambi i sessi. ACC/AHA 2024: ferro preoperatorio nell\'anemia sideropenica, 2a, B-R.', n:'Ferro orale se mancano 6–8 settimane; ferro endovenoso se meno di 6.', s:['anemia','acc'], k:'anemia emoglobina ferro carenziale pbm'},
+ {a:'Stile di vita', c:'Fumo', d:'Smettere almeno 4 settimane prima', l:'bassa', f:'Ogni settimana in più senza fumo migliora gli esiti del 19%.', n:'', s:['who'], k:'fumo sigaretta tabacco'},
+ {a:'Stile di vita', c:'Abuso di alcol', d:'Programma intensivo di astensione 4–8 settimane prima', l:'media', f:'Complicanze ridotte (RR 0,62; IC 95% 0,40–0,96), certezza moderata; tre piccoli studi danesi.', n:'', s:['alc'], k:'alcol etilismo'},
+ {a:'Ostetrico', c:'Gravidanza', d:'Chirurgia elettiva: dopo il parto', l:'bassa', f:'La chirurgia necessaria non va mai negata né ritardata, in qualsiasi trimestre.', n:'Il secondo trimestre per la chirurgia non urgente è un\'indicazione di revisioni, non di ACOG.', s:['preg'], k:'gravidanza gestante incinta'}
+];
+
+const LV = {alta:'Alta', media:'Moderata', bassa:'Bassa'};
+const areas = ['Tutte', ...new Set(D.map(x => x.a))];
+let area = 'Tutte';
+const esc = t => t.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm = t => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+
+function chips(){
+  document.getElementById('chips').innerHTML = areas.map(a =>
+    `<button type="button" class="chip${a===area?' on':''}" data-a="${esc(a)}">${esc(a)}</button>`).join('');
+}
+function render(){
+  const q = norm(document.getElementById('q').value.trim());
+  const rows = D.filter(x => (area==='Tutte' || x.a===area) &&
+    (!q || norm([x.c,x.d,x.f,x.n,x.k,x.a].join(' ')).includes(q)));
+  document.getElementById('count').textContent = rows.length + (rows.length===1 ? ' condizione' : ' condizioni');
+  document.getElementById('list').innerHTML = rows.length ? rows.map(x => `
+<details class="item">
+<summary>
+<span class="area">${esc(x.a)}</span>
+<span class="cond">${esc(x.c)}</span>
+<span class="lvl ${x.l}">${LV[x.l]}</span>
+<span class="delay">${esc(x.d)}</span>
+</summary>
+<div class="body">
+${x.f ? `<p>${esc(x.f)}</p>` : ''}
+${x.n ? `<p><b>Nota:</b> ${esc(x.n)}</p>` : ''}
+<p><b>Fonte:</b> ${x.s.map(k => `<a href="${S[k][1]}" target="_blank" rel="noopener">${esc(S[k][0])}</a>`).join(' · ')}</p>
+</div>
+</details>`).join('') : '<div class="empty">Nessuna condizione trovata.</div>';
+}
+document.getElementById('chips').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  area = b.dataset.a; chips(); render();
+});
+document.getElementById('q').addEventListener('input', render);
+chips(); render();
+</script>
+</body>
+</html>
